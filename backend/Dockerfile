@@ -13,7 +13,7 @@ RUN npm ci --only=production
 COPY . .
 
 # Build TypeScript
-RUN ./node_modules/.bin/tsc && npx prisma generate
+RUN npm run build
 
 # Production stage
 FROM node:18-alpine AS production
