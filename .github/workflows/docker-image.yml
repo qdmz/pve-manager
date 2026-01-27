@@ -15,7 +15,7 @@ jobs:
         service: [backend, frontend]
 
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v4
 
     - name: Build ${{ matrix.service }} Docker image
       run: |
