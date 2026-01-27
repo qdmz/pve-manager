@@ -13,7 +13,7 @@ RUN npm ci --only=production
 COPY . .
 
 # Build TypeScript
-RUN npx tsc
+RUN ./node_modules/.bin/tsc && npx prisma generate
 
 # Production stage
 FROM node:18-alpine AS production
@@ -40,9 +40,6 @@ RUN mkdir -p logs uploads && \
 
 # Switch to non-root user
 USER nodejs
-
-# Generate Prisma client
-RUN npx prisma generate
 
 # Expose port
 EXPOSE 5000
