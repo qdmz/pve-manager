@@ -12,8 +12,9 @@ RUN npm ci --only=production
 # Copy source code
 COPY . .
 
-# Build TypeScript
-RUN npm run build
+# Build TypeScript and generate Prisma client
+RUN node node_modules/typescript/bin/tsc && \
+    node node_modules/prisma/build/index.js generate
 
 # Production stage
 FROM node:18-alpine AS production
