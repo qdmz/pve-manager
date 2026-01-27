@@ -2,7 +2,7 @@
 
 一个功能完善的Proxmox VE虚拟机管理系统，提供用户管理、虚拟机全生命周期管理、API凭证管理和操作日志审计等功能。
 
-> **最新更新**: 已修复 Docker CI 构建问题，支持自动化部署和测试。
+> **最新更新**: 已配置 Docker Hub 自动推送，镜像地址：qdmz/pve-manager-backend 和 qdmz/pve-manager-frontend
 
 ## ✨ 功能特性
 
