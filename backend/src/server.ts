@@ -8,7 +8,6 @@ import { connectDatabase } from './utils/database';
 import { createAdminUser } from './scripts/createAdmin';
 
 const PORT = process.env.PORT || 5000;
-const WS_PORT = process.env.WS_PORT || 5001;
 
 // Create HTTP server for Express
 const httpServer = createServer(app);
