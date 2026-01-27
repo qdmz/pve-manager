@@ -13,7 +13,7 @@ RUN npm ci --only=production
 COPY . .
 
 # Build TypeScript
-RUN npm run build
+RUN npx tsc
 
 # Production stage
 FROM node:18-alpine AS production
