@@ -1,0 +1,52 @@
+declare class PVEClient {
+    private host;
+    private username;
+    private password;
+    private realm;
+    private api;
+    private ticket;
+    private csrfToken;
+    constructor(host: string, username: string, password: string, realm?: string);
+    authenticate(): Promise<{
+        ticket: any;
+        csrfToken: any;
+    }>;
+    getNodes(): Promise<any>;
+    getNodeStatus(node: string): Promise<any>;
+    getVMs(node?: string): Promise<any[]>;
+    getVM(node: string, vmid: number): Promise<any>;
+    getVMStatus(node: string, vmid: number): Promise<any>;
+    createVM(node: string, config: any): Promise<any>;
+    startVM(node: string, vmid: number): Promise<any>;
+    stopVM(node: string, vmid: number): Promise<any>;
+    shutdownVM(node: string, vmid: number): Promise<any>;
+    rebootVM(node: string, vmid: number): Promise<any>;
+    suspendVM(node: string, vmid: number): Promise<any>;
+    resumeVM(node: string, vmid: number): Promise<any>;
+    deleteVM(node: string, vmid: number, purge?: boolean): Promise<any>;
+    cloneVM(node: string, vmid: number, config: any): Promise<any>;
+    migrateVM(node: string, vmid: number, targetNode: string): Promise<any>;
+    updateVMConfig(node: string, vmid: number, config: any): Promise<any>;
+    getVMConfig(node: string, vmid: number): Promise<any>;
+    getVMSnapshots(node: string, vmid: number): Promise<any>;
+    createVMSnapshot(node: string, vmid: number, name: string, description?: string): Promise<any>;
+    rollbackVMSnapshot(node: string, vmid: number, snapname: string): Promise<any>;
+    deleteVMSnapshot(node: string, vmid: number, snapname: string): Promise<any>;
+    createVMBackup(node: string, vmid: number, config: any): Promise<any>;
+    getVMFirewall(node: string, vmid: number): Promise<any>;
+    getVMFirewallRules(node: string, vmid: number): Promise<any>;
+    createVMFirewallRule(node: string, vmid: number, rule: any): Promise<any>;
+    updateVMFirewallRule(node: string, vmid: number, pos: number, rule: any): Promise<any>;
+    deleteVMFirewallRule(node: string, vmid: number, pos: number): Promise<any>;
+    getVNCProxy(node: string, vmid: number): Promise<any>;
+    getVNCTicket(node: string, vmid: number): Promise<any>;
+    getStorage(node?: string): Promise<any>;
+    getStorageContent(node: string, storage: string): Promise<any>;
+    getNetworks(node: string): Promise<any>;
+    getClusterStatus(): Promise<any>;
+    getClusterResources(): Promise<any>;
+    getTaskStatus(node: string, upid: string): Promise<any>;
+    getTaskLog(node: string, upid: string): Promise<any>;
+}
+export default PVEClient;
+//# sourceMappingURL=pveClient.d.ts.map
