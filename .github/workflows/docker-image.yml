@@ -20,7 +20,7 @@ jobs:
     - name: Build ${{ matrix.service }} Docker image
       run: |
         if [ "${{ matrix.service }}" = "backend" ]; then
-          docker build . --file backend/Dockerfile --tag pve-manager-backend:${{ github.sha }}
+          docker build ./backend --file backend/Dockerfile --tag pve-manager-backend:${{ github.sha }}
         elif [ "${{ matrix.service }}" = "frontend" ]; then
-          docker build . --file frontend/Dockerfile --tag pve-manager-frontend:${{ github.sha }}
+          docker build ./frontend --file frontend/Dockerfile --tag pve-manager-frontend:${{ github.sha }}
         fi
